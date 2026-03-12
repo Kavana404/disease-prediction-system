@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register | Life Guard AI</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='theme.css') }}">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      font-family: var(--font-body);
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 32px;
+      background: linear-gradient(165deg, #f0f9ff 0%, #e0f2fe 40%, #f8fafc 100%) !important;
+    }
+    .register-wrap { margin: auto; width: 100%; max-width: 540px; padding: 0 16px; }
+    .container {
+      position: relative;
+      padding: 14px 24px 14px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 16px 48px rgba(11, 110, 158, 0.08), 0 4px 16px rgba(0,0,0,0.04);
+      border: 1px solid rgba(11, 110, 158, 0.12);
+    }
+    .container::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 5px;
+      background: linear-gradient(180deg, var(--accent), var(--accent-hover));
+      opacity: 0.95;
+      border-radius: 16px 0 0 16px;
+    }
+    .brand-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; flex-wrap: wrap; gap: 12px; }
+    .brand-main { display: flex; align-items: center; gap: 8px; }
+    .container .brand-logo {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-size: 13px; font-weight: 700;
+    }
+    .container .brand-text { font-family: var(--font-head); font-size: 1.1rem; font-weight: 600; }
+    .container .brand-text .brand-grey { color: var(--text-muted); }
+    .container .brand-text .brand-accent { color: var(--accent); }
+    .container h2 { font-family: var(--font-head); margin-bottom: 8px; color: var(--text); font-size: 1.1rem; font-weight: 700; }
+    .field-wrapper { width: 100%; margin: 4px 0; text-align: left; }
+    .field-label { font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin-bottom: 2px; display: block; }
+    .field-row {
+      display: flex; align-items: center; gap: 8px;
+      width: 100%;
+      background: var(--bg-elevated);
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+    }
+    .field-icon { font-size: 14px; color: var(--text-muted); flex-shrink: 0; }
+    .field-row input, .field-row select {
+      flex: 1; border: none; background: transparent; padding: 0;
+      font-size: 0.875rem; color: var(--text); outline: none; min-width: 0;
+    }
+    select option { background: #fff; color: var(--text); }
+    .container button {
+      display: block; margin: 8px auto 0; width: 100%;
+      padding: 8px 16px; border-radius: 6px; border: none;
+      background: linear-gradient(145deg, var(--accent), var(--accent-hover));
+      color: #fff; font-size: 0.8125rem; font-weight: 600; font-family: var(--font-body);
+      cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 14px var(--accent-glow);
+    }
+    .container button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px var(--accent-glow);
+    }
+    .container p { margin-top: 6px; color: var(--text-muted); font-size: 0.8125rem; text-align: center; }
+    .container a { color: var(--accent); text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <div class="top-bar-inner">
+      <div class="contact">
+        <a href="https://outlook.live.com/mail/0/deeplink/compose?to=lifeguardai@health.com" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:6px;"><svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg> lifeguardai@health.com</a>
+        <a href="tel:+18005550100" onclick="window.location.href='tel:+18005550100';return false;" style="color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:6px;"><svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg> Contact support</a>
+      </div>
+    </div>
+  </div>
+  <nav class="main-nav">
+    <div class="nav-inner">
+      <a href="{{ url_for('login') }}" class="brand">
+        <span class="brand-logo">LG</span>
+        <span class="brand-grey">Life Guard</span><span class="brand-accent"> AI</span>
+      </a>
+      <div class="nav-links">
+        <a href="{{ url_for('login') }}">Login</a>
+        <a href="{{ url_for('register') }}">Register</a>
+      </div>
+      <a href="{{ url_for('register') }}" class="nav-cta">Create Account</a>
+    </div>
+  </nav>
+
+  <div class="register-wrap">
+    <div class="container">
+      <div class="brand-row">
+        <div class="brand-main">
+          <div class="brand-logo">LG</div>
+          <div class="brand-text"><span class="brand-grey">Life Guard</span><span class="brand-accent"> AI</span></div>
+        </div>
+      </div>
+      <h2>Create Your Account</h2>
+
+      <form method="POST" action="{{ url_for('register') }}" autocomplete="off">
+        <div class="field-wrapper">
+          <label class="field-label">First name</label>
+          <div class="field-row">
+            <span class="field-icon">👤</span>
+            <input type="text" name="first_name" placeholder="First Name" autocomplete="off" required>
+          </div>
+        </div>
+        <div class="field-wrapper">
+          <label class="field-label">Last name</label>
+          <div class="field-row">
+            <span class="field-icon">👤</span>
+            <input type="text" name="last_name" placeholder="Last Name" autocomplete="off" required>
+          </div>
+        </div>
+        <div class="field-wrapper">
+          <label class="field-label">Date of birth</label>
+          <div class="field-row">
+            <span class="field-icon">📅</span>
+            <input type="date" name="dob" autocomplete="off" required>
+          </div>
+        </div>
+        <div class="field-wrapper">
+          <label class="field-label">Gender</label>
+          <div class="field-row">
+            <span class="field-icon">⚧</span>
+            <select name="gender" autocomplete="off" required>
+              <option value="" disabled selected>Select Gender</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-wrapper">
+          <label class="field-label">Email address</label>
+          <div class="field-row">
+            <span class="field-icon">✉️</span>
+            <input type="email" name="email" placeholder="Email ID" autocomplete="off" required>
+          </div>
+        </div>
+        <div class="field-wrapper">
+          <label class="field-label">Username</label>
+          <div class="field-row">
+            <span class="field-icon">👤</span>
+            <input type="text" name="username" placeholder="Username" autocomplete="off" required>
+          </div>
+        </div>
+        <div class="field-wrapper">
+          <label class="field-label">Password</label>
+          <div class="field-row">
+            <span class="field-icon">🔒</span>
+            <input type="password" name="password" placeholder="Password" autocomplete="new-password" required>
+          </div>
+        </div>
+        <button type="submit">Register</button>
+      </form>
+      <p>Already have an account? <a href="{{ url_for('login') }}">Login</a></p>
+    </div>
+  </div>
+</body>
+</html>

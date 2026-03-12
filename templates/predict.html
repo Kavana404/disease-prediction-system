@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Predict Disease | Life Guard AI</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='theme.css') }}">
+  <style>
+    .page { padding-bottom: 100px; }
+    .card-header { margin-bottom: 16px; }
+    .subtitle { margin-bottom: 24px; }
+    textarea { min-height: 160px; resize: vertical; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 24px; }
+    .actions button { flex-shrink: 0; }
+    .actions .back-link { margin-left: auto; color: var(--text-muted); font-size: 0.875rem; text-decoration: none; }
+    .actions .back-link:hover { color: var(--accent); }
+    .result { margin-top: 28px; padding: 24px; border-radius: var(--radius); background: var(--bg-elevated); border: 1px solid var(--border); font-size: 0.9375rem; }
+    .result h3 { margin-bottom: 10px; font-size: 1rem; font-weight: 600; color: var(--text); }
+    .result b { color: var(--success); }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <div class="top-bar-inner">
+      <div class="contact">
+        <a href="https://outlook.live.com/mail/0/deeplink/compose?to=lifeguardai@health.com" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:6px;"><svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg> lifeguardai@health.com</a>
+        <a href="tel:+18005550100" onclick="window.location.href='tel:+18005550100';return false;" style="color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:6px;"><svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg> Contact support</a>
+      </div>
+    </div>
+  </div>
+  <nav class="main-nav">
+    <div class="nav-inner">
+      <a href="{{ url_for('dashboard') }}" class="brand">
+        <span class="brand-logo">LG</span>
+        <span class="brand-grey">Life Guard</span><span class="brand-accent"> AI</span>
+      </a>
+      <div class="nav-links">
+        <a href="{{ url_for('dashboard') }}">Home</a>
+        <a href="{{ url_for('predict') }}">Predict</a>
+        <a href="{{ url_for('history') }}">History</a>
+        <a href="{{ url_for('profile') }}">Profile</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+      </div>
+      <a href="{{ url_for('predict') }}" class="nav-cta">Predict Disease</a>
+    </div>
+  </nav>
+
+  <div class="page">
+    <div class="card">
+      <div class="card-header">
+        <h2>Disease Prediction</h2>
+        <span>Enter your symptoms to get a risk estimate and possible conditions</span>
+      </div>
+      <div class="card-body">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            {% for category, message in messages %}
+              <div class="flash flash-{{ category }}">{{ message }}</div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+
+        <p class="subtitle">
+          Enter one or more symptoms (e.g. fever, cough, cold, headache). You can type naturally; adding more symptoms improves accuracy.
+        </p>
+
+        <form method="POST">
+          <textarea name="symptoms" placeholder="e.g. fever, cough, cold, headache..." required>{{ symptoms_value }}</textarea>
+          <div class="actions">
+            <button type="submit" class="btn btn-primary">Predict</button>
+            <a class="back-link" href="{{ url_for('dashboard') }}">← Home</a>
+          </div>
+        </form>
+
+        {% if prediction %}
+        <div class="result">
+          <h3>Risk Level: {{ prediction }}</h3>
+          <p><b>Health Tip:</b> {{ tip }}</p>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <a href="{{ url_for('chat_page') }}" class="float-chat" aria-label="Open Chat">
+    <svg fill="currentColor" viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H6l-2 2V4h16v12z"/></svg>
+  </a>
+</body>
+</html>

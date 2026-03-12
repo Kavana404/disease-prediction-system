@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>History | Life Guard AI</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='theme.css') }}">
+  <style>
+    .page { max-width: var(--content-max); margin: 0 auto; padding: 48px 32px 120px; width: 100%; box-sizing: border-box; }
+    .card { margin-bottom: 28px; }
+    .card h2 { margin-bottom: 24px; font-size: 1.45rem; }
+    .table-wrap { margin-top: 12px; }
+    .empty { padding: 40px 24px; text-align: center; color: var(--text-muted); font-size: 1.05rem; }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <div class="top-bar-inner">
+      <div class="contact">
+        <a href="https://outlook.live.com/mail/0/deeplink/compose?to=lifeguardai@health.com" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:6px;"><svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg> lifeguardai@health.com</a>
+        <a href="tel:+18005550100" onclick="window.location.href='tel:+18005550100';return false;" style="color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:6px;"><svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg> Contact support</a>
+      </div>
+    </div>
+  </div>
+  <nav class="main-nav">
+    <div class="nav-inner">
+      <a href="{{ url_for('dashboard') }}" class="brand">
+        <span class="brand-logo">LG</span>
+        <span class="brand-grey">Life Guard</span><span class="brand-accent"> AI</span>
+      </a>
+      <div class="nav-links">
+        <a href="{{ url_for('dashboard') }}">Home</a>
+        <a href="{{ url_for('predict') }}">Predict</a>
+        <a href="{{ url_for('history') }}">History</a>
+        <a href="{{ url_for('profile') }}">Profile</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+      </div>
+      <a href="{{ url_for('predict') }}" class="nav-cta">Predict Disease</a>
+    </div>
+  </nav>
+
+  <div class="page">
+    <div class="card">
+      <h2>Prediction History</h2>
+      {% if history %}
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Symptoms</th>
+              <th>Prediction</th>
+              <th>Risk</th>
+              <th>Timestamp</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in history %}
+            <tr>
+              <td>{{ row['symptoms'] }}</td>
+              <td>{{ row['prediction'] }}</td>
+              <td>{{ row['risk'] }}</td>
+              <td>{{ row['ts'] }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <p class="empty">No prediction history yet. Go to Predict to get started.</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <a href="{{ url_for('chat_page') }}" class="float-chat" aria-label="Open Chat">
+    <svg fill="currentColor" viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H6l-2 2V4h16v12z"/></svg>
+  </a>
+</body>
+</html>

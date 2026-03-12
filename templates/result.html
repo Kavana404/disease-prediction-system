@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prediction Result | Life Guard AI</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='theme.css') }}">
+  <style>
+    .page { max-width: var(--content-max); margin: 0 auto; padding: 48px 32px 120px; width: 100%; box-sizing: border-box; }
+    .card { padding: 36px 40px; }
+    .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+    .card h2 { font-family: var(--font-head); font-size: 1.35rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--headline); }
+    .pill-status { padding: 8px 18px; border-radius: 999px; font-size: 0.8125rem; letter-spacing: 0.08em; text-transform: uppercase; border: 1px solid var(--border-accent); color: var(--accent-hover); background: var(--accent-soft); font-weight: 600; }
+
+    .card-main{
+      margin-top:6px;
+      display:grid;
+      grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);
+      gap:20px;
+      align-items:flex-start;
+    }
+
+    /* Left details bigger text */
+    .card-block { font-size: 1.05rem; }
+    .card-block p { margin: 5px 0; color: var(--text); }
+    .card-block strong { color: var(--accent-hover); font-weight: 700; }
+
+    hr { border: none; border-top: 1px solid var(--border); margin: 16px 0 12px; grid-column: 1 / -1; }
+
+    /* Right suggestions – bigger titles and list */
+    .suggestions-panel {
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      text-align: center;
+    }
+    .suggestions-title {
+      font-family: var(--font-head);
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--headline);
+    }
+    .suggestions-sub{
+      font-size: 0.875rem; /* Model’s closest alternate matches bigger */
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+    .card ul {
+      margin-top: 8px;
+      margin-left: 0;
+      padding-left: 0;
+      list-style: none;
+      font-size: 1rem; /* list items bigger */
+      text-align:center;
+    }
+    .card ul li { margin-bottom: 8px; color: var(--text); }
+
+    @media(max-width:720px){
+      .card-main{ grid-template-columns:1fr; }
+      hr{ margin:12px 0 10px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <div class="top-bar-inner">
+      <div class="contact">
+        <a href="https://outlook.live.com/mail/0/deeplink/compose?to=lifeguardai@health.com" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:6px;"><svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg> lifeguardai@health.com</a>
+        <a href="tel:+18005550100" onclick="window.location.href='tel:+18005550100';return false;" style="color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:6px;"><svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg> Contact support</a>
+      </div>
+    </div>
+  </div>
+  <nav class="main-nav">
+    <div class="nav-inner">
+      <a href="{{ url_for('dashboard') }}" class="brand"><span class="brand-logo">LG</span><span class="brand-grey">Life Guard</span><span class="brand-accent"> AI</span></a>
+      <div class="nav-links">
+        <a href="{{ url_for('dashboard') }}">Home</a>
+        <a href="{{ url_for('predict') }}">Predict</a>
+        <a href="{{ url_for('history') }}">History</a>
+        <a href="{{ url_for('profile') }}">Profile</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+      </div>
+      <a href="{{ url_for('predict') }}" class="nav-cta">Predict Disease</a>
+    </div>
+  </nav>
+
+  <div class="page" style="padding-bottom: 120px;">
+    <div class="card">
+      <div class="card-header">
+        <h2>Prediction Result</h2>
+        <span class="pill-status">Summary</span>
+      </div>
+
+      <div class="card-main">
+        <div class="card-block">
+          <p><strong>Predicted disease:</strong> {{ prediction }}</p>
+          {% if confidence %}
+            <p><strong>Confidence:</strong> {{ confidence }}%</p>
+          {% endif %}
+          <p><strong>Risk:</strong> {{ risk }}</p>
+          <p><strong>Advice:</strong> {{ tip }}</p>
+          <p><strong>Symptoms entered:</strong> {{ symptoms }}</p>
+        </div>
+
+        <div class="suggestions-panel">
+          <div class="suggestions-title">Top suggestions</div>
+          <div class="suggestions-sub">Model’s closest alternate matches</div>
+          <ul>
+            {% for tp in top_preds %}
+              <li>{{ tp.disease }}{% if tp.confidence %} — {{ tp.confidence }}%{% endif %}</li>
+            {% endfor %}
+          </ul>
+        </div>
+
+        <hr>
+
+      </div>
+    </div>
+  </div>
+
+  <a href="{{ url_for('chat_page') }}" class="float-chat" aria-label="Open Chat">
+    <svg fill="currentColor" viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H6l-2 2V4h16v12z"/></svg>
+  </a>
+</body>
+</html>
